@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMG Bakery - Singapore CBD Artisan Sourdough & Pastries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: #fafafa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        .cta-btn {
+            background: #d4af37;
+            color: #1a1a1a;
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #e8c547;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26,26,26,0.6), rgba(45,45,45,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f5e6d3" width="1200" height="600"/><circle cx="100" cy="100" r="80" fill="%23d4af37" opacity="0.1"/><circle cx="1100" cy="500" r="120" fill="%23d4af37" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 8rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .btn-primary:hover {
+            background: #e8c547;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212,175,55,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d4b3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 50%;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 0.7rem;
+            background: #2c2c2c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-btn:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #d4af37 0%, #f5e6d3 100%);
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .visit-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            margin: 0;
+            padding: 80px 24px;
+        }
+
+        .visit-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visit-content {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .visit-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .visit-detail {
+            margin-bottom: 1.5rem;
+        }
+
+        .visit-detail strong {
+            color: #d4af37;
+        }
+
+        .visit-map {
+            width: 100%;
+            height: 300px;
+            background: #f5e6d3;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c2c2c;
+            font-weight: 700;
+        }
+
+        .signup-section {
+            background: #f5e6d3;
+            padding: 3rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+
+        .signup-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .signup-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group input {
+            padding: 0.8rem;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #1a1a1a;
+        }
+
+        .signup-btn {
+            align-self: flex-end;
+            padding: 0.8rem 1.5rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .signup-btn:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        .status-success {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .status-error {
+            background: #f44336;
+            color: #fff;
+        }
+
+        .update-email-section {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 1px solid #ddd;
+        }
+
+        .update-email-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .update-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-modal:hover {
+            color: #1a1a1a;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-form input {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .modal-form input:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .modal-btn {
+            padding: 0.8rem;
+            background: #d4af37;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            background: #e8c547;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .visit-content {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-form {
+                grid-template-columns: 1fr;
+            }
+
+            .update-form {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">OMG</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#visit">Visit</a>
+                <a href="#" class="cta-btn" onclick="openOrderModal(); return false;">Order Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>OMG Welcome</h1>
+        <p>Handcrafted Excellence for Discerning Professionals in Singapore CBD</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="openOrderModal()">Order Online</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('signup').scrollIntoView({behavior: 'smooth'})">Sign Up for Offers</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <h2 class="section-title">Our Signature Products</h2>
+        <div class="products-grid">
+            <div class="product-card" onclick="addToCart('Premium Pet Food', 12.50)">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1746483966755-273b467b24fa?auto=format&fit=crop&w=1200&q=80" alt="Premium Pet Food"></div>
+                <div class="product-info">
+                    <div class="product-name">Premium Pet Food</div>
+                    <div class="product-desc">Nutritionally balanced meal with organic ingredients</div>
+                    <div class="product-price">$12.50</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="addToCart('Chocolate Croissant', 5.50)">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1745252798506-29500efc5b39?auto=format&fit=crop&w=1200&q=80" alt="Chocolate Croissant"></div>
+                <div class="product-info">
+                    <div class="product-name">Chocolate Croissant</div>
+                    <div class="product-desc">Buttery layers with premium Belgian chocolate filling</div>
+                    <div class="product-price">$5.50</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="addToCart('Almond Croissant', 6.00)">
+                <div class="product-image"><img src="https://images.unsplash.com/photo-1676193866128-03a926df76ef?auto=format&fit=crop&w=1200&q=80" alt="Almond Croissant"></div>
+                <div class="product-info">
+                    <div class="product-name">Almond Croissant</div>
+                    <div class="product-desc">Delicate layers topped with roasted almonds and pearl sugar</div>
+                    <div class="product-price">$6.00</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="addToCart('Danish Pastry Box', 24.00)">
+                <div class="product-image">📦</div>
+                <div class="product-info">
+                    <div class="product-name">Danish Pastry Box</div>
+                    <div class="product-desc">Assorted 6 pastries - perfect for office meetings</div>
+                    <div class="product-price">$24.00</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="addToCart('Artisan Cake', 45.00)">
+                <div class="product-image">🎂</div>
+                <div class="product-info">
+                    <div class="product-name">Artisan Cake</div>
+                    <div class="product-desc">Custom cakes made fresh daily - order 24 hours ahead</div>
+                    <div class="product-price">$45.00</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="addToCart('Specialty Bread Bundle', 35.00)">
+                <div class="product-image">🥖</div>
+                <div class="product-info">
+                    <div class="product-name">Specialty Bread Bundle</div>
+                    <div class="product-desc">3 signature breads - ciabatta, focaccia, multigrain</div>
+                    <div class="product-price">$35.00</div>
+                    <button class="product-btn">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About OMG Bakery</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Our Story</h3>
+                <p>Founded in 2020, OMG Bakery started with a simple mission: to bring authentic European baking traditions to Singapore's CBD professionals.</p>
+                <p>We source only the finest ingredients - European flour, imported butter, and heritage sourdough cultures aged for months. Each loaf is hand-shaped and fermented for 24-48 hours, ensuring complex flavors and superior texture.</p>
+                <p>Our team of certified pastry chefs brings decades of experience from Michelin-starred kitchens. We believe that quality is not negotiable, and every pastry tells a story of craftsmanship.</p>
+                <p>Today, OMG Bakery serves hundreds of professionals daily, from quick breakfast croissants to elaborate custom cakes for corporate events.</p>
+            </div>
+            <div class="about-image">🌾</div>
+        </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section class="visit-section" id="visit">
+        <div class="visit-wrapper">
+            <div class="visit-content">
+                <div class="visit-info">
+                    <h3>Visit Our CBD Location</h3>
+                    <div class="visit-detail">
+                        <strong>Address:</strong><br>
+                        45 Robinson Road, Unit 1-B<br>
+                        Singapore 068876
+                    </div>
+                    <div class="visit-detail">
+                        <strong>Hours:</strong><br>
+                        Mon-Fri: 7:00 AM - 7:00 PM<br>
+                        Sat: 8:00 AM - 6:00 PM<br>
+                        Sun: Closed
+                    </div>
+                    <div class="visit-detail">
+                        <strong>Contact:</strong><br>
+                        +65 6123 4567<br>
+                        hello@omgbakery.sg
+                    </div>
+                    <div class="visit-detail">
+                        <strong>Special Offers:</strong><br>
+                        10% off orders before 8:30 AM<br>
+                        Weekend specials on specialty cakes
+                    </div>
+                    <button class="btn btn-primary" onclick="openOrderModal()" style="margin-top: 1rem;">Reserve a Table</button>
+                </div>
+                <div class="visit-map">📍 45 Robinson Road, CBD</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Signup Section -->
+    <section id="signup">
+        <div class="signup-section">
+            <h2>🎉 Get Exclusive Bakery Offers</h2>
+            <form class="signup-form" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="signupName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>
+            <div id="signupStatus"></div>
+
+            <!-- Update Email Section -->
+            <div class="update-email-section">
+                <h3>Already registered? Update your email</h3>
+                <form class="update-form" onsubmit="handleUpdateEmail(event)">
+                    <div class="form-group">
+                        <label>Current Email</label>
+                        <input type="email" id="oldEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Email</label>
+                        <input type="email" id="newEmail" placeholder="newemail@email.com" required>
+                    </div>
+                    <button type="submit" class="signup-btn">Update</button>
+                </form>
+                <div id="updateStatus"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+            <h2>Your Order</h2>
+            <div id="cartItems" style="margin: 1.5rem 0; max-height: 300px; overflow-y: auto;"></div>
+            <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: #d4af37;">
+                Total: $<span id="cartTotal">0.00</span>
+            </div>
+            <form class="modal-form" onsubmit="handleOrder(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <select style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 5px; font-size: 1rem;" required>
+                    <option value="">Select Pickup/Delivery</option>
+                    <option value="pickup">Pickup at Store</option>
+                    <option value="delivery">Delivery (add $5)</option>
+                </select>
+                <input type="text" placeholder="Special requests..." style="resize: vertical; min-height: 60px;">
+                <button type="submit" class="modal-btn">Confirm Order</button>
+            </form>
+            <div id="orderStatus" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 OMG Bakery Singapore. All rights reserved. | Handcrafted with ❤️ in CBD</p>
+        <p>Follow us: Instagram @omgbakery.sg | Quality never compromises</p>
+    </footer>
+
+    <script>
+        // User Registration Setup
+        const siteId = new URLSearchParams(window.location.search).get('id') || 'omg-bakery-cbd';
+
+        async function registerUser(email, name) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'register',
+                        email,
+                        name,
+                        websiteId: siteId,
+                        source: window.location.href,
+                        businessType: 'bakery'
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Registered successfully! Check your email for exclusive offers.' : (data.message || 'Registration failed');
+            } catch(e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        async function updateUserEmail(oldEmail, newEmail) {
+            try {
+                const res = await fetch('https://techtravelthink.app.n8n.cloud/webhook/user-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'update',
+                        oldEmail,
+                        newEmail,
+                        websiteId: siteId
+                    })
+                });
+                const data = await res.json();
+                return data.success ? 'Email updated successfully!' : (data.message || 'Update failed');
+            } catch(e) {
+                return 'Network error. Please try again.';
+            }
+        }
+
+        // Signup Handler
+        async function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const status = document.getElementById('signupStatus');
+
+            const message = await registerUser(email, name);
+            status.className = 'status-message ' + (message.includes('successfully') ? 'status-success' : 'status-error');
+            status.textContent = message;
+
+            if (message.includes('successfully')) {
+                document.getElementById('signupName').value = '';
+                document.getElementById('signupEmail').value = '';
+            }
+        }
+
+        // Update Email Handler
+        async function handleUpdateEmail(e) {
+            e.preventDefault();
+            const oldEmail = document.getElementById('oldEmail').value;
+            const newEmail = document.getElementById('newEmail').value;
+            const status = document.getElementById('updateStatus');
+
+            const message = await updateUserEmail(oldEmail, newEmail);
+            status.className = 'status-message ' + (message.includes('successfully') ? 'status-success' : 'status-error');
+            status.textContent = message;
+
+            if (message.includes('successfully')) {
+                document.getElementById('oldEmail').value = '';
+                document.getElementById('newEmail').value = '';
+            }
+        }
+
+        // Shopping Cart
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price, id: Date.now() });
+            openOrderModal();
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartContainer = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p style="text-align: center; color: #999;">Your cart is empty. Select items to order.</p>';
+                totalElement.textContent = '0.00';
+                return;
+            }
+
+            let html = '<table style="width: 100%; border-collapse: collapse;">';
+            html += '<tr style="border-bottom: 1px solid #ddd;"><th style="text-align: left; padding: 0.5rem;">Item</th><th style="text-align: right; padding: 0.5rem;">Price</th><th style="text-align: center; padding: 0.5rem;"></th></tr>';
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price;
+                html += `<tr style="border-bottom: 1px solid #eee;"><td style="padding: 0.5rem;">${item.name}</td><td style="text-align: right; padding: 0.5rem;">$${item.price.toFixed(2)}</td><td style="text-align: center; padding: 0.5rem;"><button type="button" onclick="removeFromCart(${item.id})" style="background: none; border: none; cursor: pointer; color: #f44336; font-weight: bold;">✕</button></td></tr>`;
+            });
+
+            html += '</table>';
+            cartContainer.innerHTML = html;
+            totalElement.textContent = total.toFixed(2);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.add('active');
+            updateCartDisplay();
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.elements[0].value;
+            const email = form.elements[1].value;
+            const phone = form.elements[2].value;
+            const type = form.elements[3].value;
+            const requests = form.elements[4].value;
+
+            if (cart.length === 0) {
+                document.getElementById('orderStatus').className = 'status-message status-error';
+                document.getElementById('orderStatus').textContent = 'Please add items to your order.';
+                return;
+            }
+
+            // Simulate order submission
+            const total = document.getElementById('cartTotal').textContent;
+            const orderDetails = `Order from ${name} (${email}, ${phone})\nType: ${type}\nTotal: $${total}\nRequests: ${requests}\nItems: ${cart.map(i => i.name).join(', ')}`;
+
+            // Log for demo purposes
+            console.log('Order submitted:', orderDetails);
+
+            document.getElementById('orderStatus').className = 'status-message status-success';
+            document.getElementById('orderStatus').textContent = '✓ Order confirmed! We\'ll contact you shortly to confirm pickup/delivery.';
+
+            // Reset
+            setTimeout(() => {
+                form.reset();
+                cart = [];
+                closeOrderModal();
+                document.getElementById('orderStatus').textContent = '';
+            }, 2000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target === modal) {
+                closeOrderModal();
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
